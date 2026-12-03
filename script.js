@@ -1,59 +1,67 @@
-let API_KEY = localStorage.getItem('ultran_key');
-if(!API_KEY){
-  API_KEY = prompt('Enter your Gemini API Key:');
-  if(API_KEY) localStorage.setItem('ultran_key', API_KEY);
-}
+// ===== 1. BACKEND SETTINGS =====
+// Python "serve" mode run aagura URL inga podunga (https venum)
+const BACKEND = "https://YOUR-HOST";   // test on computer: "http://localhost:5000"
 
-// ===== 2. SMART MODELS (ఒకటి fail అయితే next auto try) =====
-const MODELS = ["gemini-3.6-flash", "gemini-flash-latest"];
+const chat = document.getElementById('chat');
+const input = document.getElementById('msg');
+const micBtn = document.getElementById('mic-btn');
 
-const chat=document.getElementById('chat');
-const input=document.getElementById('msg');
-const micBtn=document.getElementById('mic-btn');
+// ===== 2. OWNER LOGIN (passphrase) =====
+let token = localStorage.getItem('ultran_token') || "";
 
-// ===== 3. GEMINI BRAIN (auto-fallback) =====
-async function callGemini(p){
-  let lastErr;
-  for(const m of MODELS){
-    try{
-      const res=await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent?key="+API_KEY,
-        {method:"POST",headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({contents:[{parts:[{text:p}]}]})}
-      );
-      const data=await res.json();
-      if(data.error){
-        lastErr=new Error(data.error.message);
-        if(/high demand|temporar|quota|rate|unavailable|no longer available|deprecated/i.test(data.error.message)) continue;
-        throw lastErr;
-      }
-      return data.candidates[0].content.parts[0].text;
-    }catch(e){ lastErr=e; }
-  }
-  throw lastErr;
-}
-
-async function askGemini(p){
-  add('ULTRAN: Thinking...','ai');
-  try{
-    const reply=await callGemini(p);
-    chat.lastChild.innerText='ULTRAN: '+reply;
-    speak(    const reply = await callGemini(p);
-    chat.lastChild.innerText = 'ULTRAN: ' + reply;
-    speak(reply); // reply వచ్చిన వెంటనే VOICE
+async function ownerLogin() {
+  const pass = prompt('Owner passphrase (Cancel = guest):');
+  if (!pass) return;
+  try {
+    const res = await fetch(BACKEND + "/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ passphrase: pass })
+    });
+    const data = await res.json();
+    if (data.token) {
+      token = data.token;
+      localStorage.setItem('ultran_token', token);
+      add('ULTRAN: Owner verified. Welcome boss.', 'ai');
+    } else {
+      add('ULTRAN: Wrong passphrase. Guest mode.', 'ai');
+    }
   } catch (e) {
-    chat.lastChild.innerText = 'ULTRAN: ERROR - ' + e.message;
+    add('ULTRAN: Backend not reachable.', 'ai');
+  }
+}
+if (!token) ownerLogin();
+
+// ===== 3. PYTHON BRAIN (no API key) =====
+async function callBrain(text) {
+  const res = await fetch(BACKEND + "/api/command", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Token": token },
+    body: JSON.stringify({ text })
+  });
+  const data = await res.json();
+  return data.reply;
+}
+
+async function askBrain(p) {
+  add('ULTRAN: Thinking...', 'ai');
+  try {
+    const reply = await callBrain(p);
+    chat.lastChild.innerText = 'ULTRAN: ' + reply;
+    speak(reply);
+  } catch (e) {
+    chat.lastChild.innerText = 'ULTRAN: ERROR - backend not connected';
   }
 }
 
-// ===== 4. SPEECH RECOGNITION (వినడం) =====
+// ===== 4. SPEECH RECOGNITION =====
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const rec = new SR();
-rec.lang = 'en-US'; // Telugu కి 'te-IN'
+rec.lang = 'en-US'; // Telugu: 'te-IN', Tamil: 'ta-IN', Hindi: 'hi-IN'
 rec.onresult = (e) => {
   const t = e.results[0][0].transcript;
   add('YOU: ' + t, 'user');
-  askGemini(t);
+  askBrain(t);
 };
 micBtn.onclick = () => {
   rec.start();
@@ -63,7 +71,7 @@ rec.onend = () => {
   micBtn.innerText = '🎙️';
 };
 
-// ===== 5. TEXT-TO-SPEECH (మాట్లాడటం) =====
+// ===== 5. TEXT-TO-SPEECH =====
 let voices = [];
 function loadVoices() {
   voices = speechSynthesis.getVoices();
@@ -86,7 +94,7 @@ document.getElementById('send').onclick = () => {
   if (!t) return;
   add('YOU: ' + t, 'user');
   input.value = '';
-  askGemini(t);
+  askBrain(t);
 };
 
 function add(t, w) {
@@ -96,4 +104,3 @@ function add(t, w) {
   chat.appendChild(d);
   chat.scrollTop = chat.scrollHeight;
 }
-
