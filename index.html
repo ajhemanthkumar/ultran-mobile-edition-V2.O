@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,9 +5,7 @@
 <title>ULTRAN AI SYSTEM</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -18,11 +15,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-.container {
-  max-width: 480px;
-  margin: auto;
-  text-align: center;
-}
+.container { max-width: 480px; margin: auto; text-align: center; }
 
 h1 {
   font-size: 38px;
@@ -31,77 +24,34 @@ h1 {
   margin-bottom: 10px;
 }
 
-.subtitle {
-  font-size: 14px;
-  letter-spacing: 3px;
-}
+.subtitle { font-size: 14px; letter-spacing: 3px; }
 
 /* REACTOR */
-
 .core {
-  width: 210px;
-  height: 210px;
+  width: 210px; height: 210px;
   position: relative;
   margin: 55px auto 35px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: flex; justify-content: center; align-items: center;
 }
-
 .ring {
   position: absolute;
   border-radius: 50%;
   border: 5px dashed cyan;
   box-shadow: 0 0 12px cyan;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
 }
-
-.ring1 {
-  width: 210px;
-  height: 210px;
-  border-color: cyan;
-  border-left-color: transparent;
-  animation: spin 4s linear infinite;
-}
-
-.ring2 {
-  width: 155px;
-  height: 155px;
-  border-style: solid;
-  border-color: #008cff;
-  border-bottom-color: transparent;
-  animation: reverse-spin 3s linear infinite;
-}
-
-.ring3 {
-  width: 105px;
-  height: 105px;
-  border-color: cyan;
-  animation: spin 2s linear infinite;
-}
-
+.ring1 { width: 210px; height: 210px; border-color: cyan; border-left-color: transparent; animation: spin 4s linear infinite; }
+.ring2 { width: 155px; height: 155px; border-style: solid; border-color: #008cff; border-bottom-color: transparent; animation: reverse-spin 3s linear infinite; }
+.ring3 { width: 105px; height: 105px; border-color: cyan; animation: spin 2s linear infinite; }
 .center {
-  width: 38px;
-  height: 38px;
+  width: 38px; height: 38px;
   border-radius: 50%;
   background: cyan;
   box-shadow: 0 0 25px cyan;
   animation: glow 1s infinite alternate;
 }
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes reverse-spin {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes glow {
-  from { opacity: .5; }
-  to { opacity: 1; }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes reverse-spin { to { transform: rotate(-360deg); } }
+@keyframes glow { from { opacity: .5; } to { opacity: 1; } }
 
 .core-active {
   font-size: 23px;
@@ -111,7 +61,6 @@ h1 {
 }
 
 /* PANELS */
-
 .panel {
   border: 1px solid #007d85;
   background: #020a0c;
@@ -120,7 +69,6 @@ h1 {
   text-align: left;
   box-shadow: 0 0 10px #003b40;
 }
-
 .panel-title {
   font-size: 14px;
   letter-spacing: 3px;
@@ -129,7 +77,6 @@ h1 {
   border-bottom: 1px solid #00565b;
   padding-bottom: 10px;
 }
-
 .status-row {
   display: flex;
   justify-content: space-between;
@@ -137,17 +84,10 @@ h1 {
   margin: 15px 0;
   color: #a0ffff;
 }
-
-.online {
-  color: #00ff66;
-}
-
-.locked {
-  color: #ff4545;
-}
+.online { color: #00ff66; }
+.locked { color: #ff4545; }
 
 /* CHAT */
-
 .chat {
   height: 230px;
   overflow-y: auto;
@@ -158,27 +98,11 @@ h1 {
   text-align: left;
   line-height: 1.6;
 }
-
-.ai-message {
-  color: cyan;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
-
-.user-message {
-  color: white;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
+.ai-message { color: cyan; margin-bottom: 12px; overflow-wrap: anywhere; }
+.user-message { color: white; margin-bottom: 12px; overflow-wrap: anywhere; }
 
 /* INPUT */
-
-.input-area {
-  display: flex;
-  gap: 7px;
-  margin-top: 12px;
-}
-
+.input-area { display: flex; gap: 7px; margin-top: 12px; }
 input {
   flex: 1;
   min-width: 0;
@@ -188,7 +112,6 @@ input {
   color: cyan;
   outline: none;
 }
-
 button {
   padding: 12px 16px;
   background: cyan;
@@ -197,37 +120,29 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
+button:active { background: white; }
 
-button:active {
-  background: white;
-}
-
-/* QUICK BUTTONS */
-
-.quick-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-.quick-buttons button {
-  flex: 1;
-  min-width: 90px;
-  font-size: 11px;
+/* MIC + CAM */
+.icon-btn {
+  padding: 12px;
   background: #003b40;
   border: 1px solid cyan;
   color: cyan;
+  font-size: 16px;
+}
+.icon-btn.on { background: #ff4545; border-color: #ff4545; color: #fff; }
+
+/* CAMERA PREVIEW */
+#cam {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid cyan;
+  box-shadow: 0 0 10px #003b40;
 }
 
 /* FOOTER */
-
-.footer {
-  margin: 25px 0;
-  font-size: 10px;
-  color: #007b80;
-  letter-spacing: 2px;
-}
+.footer { margin: 25px 0; font-size: 10px; color: #007b80; letter-spacing: 2px; }
 </style>
 </head>
 
@@ -239,7 +154,6 @@ button:active {
 <div class="subtitle">PERSONAL AI SYSTEM</div>
 
 <!-- ROTATING CORE -->
-
 <div class="core">
   <div class="ring ring1"></div>
   <div class="ring ring2"></div>
@@ -250,105 +164,57 @@ button:active {
 <div class="core-active">CORE ACTIVE</div>
 
 <!-- SYSTEM STATUS -->
-
 <div class="panel">
-
-<div class="panel-title">SYSTEM STATUS</div>
-
-<div class="status-row">
-AI CORE <span class="online">● ONLINE</span>
-</div>
-
-<div class="status-row">
-NETWORK <span class="online">● ONLINE</span>
-</div>
-
-<div class="status-row">
-VOICE <span class="locked">● LOCKED</span>
-</div>
-
-<div class="status-row">
-MEMORY <span class="locked">● LOCKED</span>
-</div>
-
-<div class="status-row">
-SECURITY <span class="online">● ACTIVE</span>
-</div>
-
+  <div class="panel-title">SYSTEM STATUS</div>
+  <div class="status-row">AI CORE <span class="online">● ONLINE</span></div>
+  <div class="status-row">NETWORK <span class="online">● ONLINE</span></div>
+  <div class="status-row">VOICE <span class="locked" id="st-voice">● LOCKED</span></div>
+  <div class="status-row">MEMORY <span class="locked" id="st-memory">● LOCKED</span></div>
+  <div class="status-row">SECURITY <span class="online">● ACTIVE</span></div>
 </div>
 
 <!-- AI OUTPUT -->
-
 <div class="panel">
+  <div class="panel-title">ULTRAN AI OUTPUT</div>
 
-<div class="panel-title">ULTRAN AI OUTPUT</div>
+  <div class="chat" id="chat">
+    <div class="ai-message">ULTRAN: SYSTEM INITIALIZED.</div>
+    <div class="ai-message">ULTRAN: CORE ONLINE.</div>
+    <div class="ai-message">ULTRAN: NETWORK READY.</div>
+    <div class="ai-message">ULTRAN: WELCOME BOSS.</div>
+  </div>
 
-<div class="chat" id="chat">
+  <!-- MESSAGE INPUT -->
+  <div class="input-area">
+    <input id="message" type="text" placeholder="Enter your command...">
+    <button class="icon-btn" id="mic-btn" title="Mic">🎙️</button>
+    <button class="icon-btn" id="cam-btn" title="Camera">📷</button>
+    <button onclick="sendMessage()">SEND</button>
+  </div>
 
-<div class="ai-message">
-ULTRAN: SYSTEM INITIALIZED.
-</div>
-
-<div class="ai-message">
-ULTRAN: CORE ONLINE.
-</div>
-
-<div class="ai-message">
-ULTRAN: NETWORK READY.
-</div>
-
-<div class="ai-message">
-ULTRAN: WELCOME BOSS.
-</div>
-
-</div>
-
-<!-- MESSAGE INPUT -->
-
-<div class="input-area">
-
-<input
-id="message"
-type="text"
-placeholder="Enter your command..."
->
-
-<button onclick="sendMessage()">SEND</button>
-
-</div>
-
-<!-- QUICK ACTIONS -->
-
-<div class="quick-buttons">
-
-<button onclick="command('SYSTEM STATUS')">
-STATUS
-</button>
-
-<button onclick="command('HELLO ULTRAN')">
-HELLO
-</button>
-
-<button onclick="command('TIME')">
-TIME
-</button>
-
-</div>
-
+  <video id="cam" autoplay playsinline muted></video>
 </div>
 
 <div class="footer">
-ULTRAN PERSONAL AI SYSTEM
-<br><br>
-ALL SYSTEMS MONITORED
+  ULTRAN PERSONAL AI SYSTEM
+  <br><br>
+  ALL SYSTEMS MONITORED
 </div>
 
 </div>
 
 <script>
+// ===== BACKEND (Python serve mode URL inga podunga) =====
+const BACKEND = "https://YOUR-HOST";   // computer test: "http://localhost:5000"
+const BACKEND_SET = !BACKEND.includes("YOUR-HOST");
 
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
+const micBtn = document.getElementById("mic-btn");
+const camBtn = document.getElementById("cam-btn");
+const video = document.getElementById("cam");
+
+let token = localStorage.getItem("ultran_token") || "";
 
 function addMessage(type, text) {
   const div = document.createElement("div");
@@ -358,49 +224,121 @@ function addMessage(type, text) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-function command(msg) {
-  input.value = msg;
-  sendMessage();
+function setStatus(id, text, ok) {
+  const el = document.getElementById(id);
+  el.textContent = "● " + text;
+  el.className = ok ? "online" : "locked";
 }
 
-function sendMessage() {
+// ===== OWNER LOGIN =====
+async function ownerLogin() {
+  const pass = prompt("Owner passphrase (Cancel = guest):");
+  if (!pass) return;
+  try {
+    const res = await fetch(BACKEND + "/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ passphrase: pass })
+    });
+    const data = await res.json();
+    if (data.token) {
+      token = data.token;
+      localStorage.setItem("ultran_token", token);
+      setStatus("st-memory", "ONLINE", true);
+      addMessage("ai-message", "ULTRAN: OWNER VERIFIED. WELCOME BOSS.");
+    } else {
+      addMessage("ai-message", "ULTRAN: WRONG PASSPHRASE. GUEST MODE.");
+    }
+  } catch (e) {
+    addMessage("ai-message", "ULTRAN: BACKEND NOT REACHABLE.");
+  }
+}
+if (BACKEND_SET && !token) ownerLogin();
+if (token) setStatus("st-memory", "ONLINE", true);
 
-  let msg = input.value.trim();
+// ===== BRAIN =====
+function localAnswer(msg) {
+  const lower = msg.toLowerCase();
+  if (lower.includes("hello")) return "HELLO BOSS. ULTRAN SYSTEM IS ONLINE.";
+  if (lower.includes("status")) return "CORE ONLINE. NETWORK ONLINE. SECURITY ACTIVE.";
+  if (lower.includes("time")) return "CURRENT TIME: " + new Date().toLocaleTimeString();
+  return "COMMAND RECEIVED. AI BACKEND NOT CONNECTED.";
+}
 
+async function getAnswer(msg) {
+  if (!BACKEND_SET) return localAnswer(msg);
+  try {
+    const res = await fetch(BACKEND + "/api/command", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Token": token },
+      body: JSON.stringify({ text: msg })
+    });
+    const data = await res.json();
+    return data.reply;
+  } catch (e) {
+    return localAnswer(msg);
+  }
+}
+
+async function sendMessage() {
+  const msg = input.value.trim();
   if (msg === "") return;
-
   addMessage("user-message", "YOU: " + msg);
-
-  let answer = "COMMAND RECEIVED. AI BACKEND NOT CONNECTED.";
-
-  let lower = msg.toLowerCase();
-
-  if (lower.includes("hello")) {
-    answer = "HELLO BOSS. ULTRAN SYSTEM IS ONLINE.";
-  }
-
-  else if (lower.includes("status")) {
-    answer = "CORE ONLINE. NETWORK ONLINE. SECURITY ACTIVE.";
-  }
-
-  else if (lower.includes("time")) {
-    answer = "CURRENT TIME: " +
-      new Date().toLocaleTimeString();
-  }
-
-  setTimeout(() => {
-    addMessage("ai-message", "ULTRAN: " + answer);
-  }, 400);
-
   input.value = "";
+  const answer = await getAnswer(msg);
+  addMessage("ai-message", "ULTRAN: " + answer);
+  speak(answer);
 }
 
-input.addEventListener("keydown", function(e) {
-  if (e.key === "Enter") {
-    sendMessage();
-  }
+input.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") sendMessage();
 });
 
+// ===== MIC (speech recognition) =====
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  const rec = new SR();
+  rec.lang = "en-US";   // Tamil: "ta-IN", Telugu: "te-IN", Hindi: "hi-IN"
+  rec.onresult = (e) => {
+    input.value = e.results[0][0].transcript;
+    sendMessage();
+  };
+  rec.onstart = () => { micBtn.classList.add("on"); setStatus("st-voice", "LISTENING", true); };
+  rec.onend = () => { micBtn.classList.remove("on"); setStatus("st-voice", "ONLINE", true); };
+  rec.onerror = () => { micBtn.classList.remove("on"); };
+  micBtn.onclick = () => { try { rec.start(); } catch (e) {} };
+} else {
+  micBtn.onclick = () => addMessage("ai-message", "ULTRAN: MIC NOT SUPPORTED IN THIS BROWSER.");
+}
+
+// ===== SPEAK (text to speech) =====
+function speak(t) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(t);
+  u.rate = 1.05;
+  u.pitch = 0.85;
+  speechSynthesis.speak(u);
+}
+
+// ===== CAMERA (toggle preview) =====
+let camStream = null;
+camBtn.onclick = async () => {
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+    video.style.display = "none";
+    camBtn.classList.remove("on");
+    return;
+  }
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+    video.srcObject = camStream;
+    video.style.display = "block";
+    camBtn.classList.add("on");
+  } catch (e) {
+    addMessage("ai-message", "ULTRAN: CAMERA PERMISSION DENIED.");
+  }
+};
 </script>
 
 </body>
