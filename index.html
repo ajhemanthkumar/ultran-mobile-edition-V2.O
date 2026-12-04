@@ -205,7 +205,7 @@ button:active { background: white; }
 
 <script>
 // ===== BACKEND (Python serve mode URL inga podunga) =====
-const BACKEND = "https://YOUR-HOST";   // computer test: "http://localhost:5000"
+const BACKEND = "http://localhost:5000";   // Termux server on this phone
 const BACKEND_SET = !BACKEND.includes("YOUR-HOST");
 
 const chat = document.getElementById("chat");
@@ -214,7 +214,7 @@ const micBtn = document.getElementById("mic-btn");
 const camBtn = document.getElementById("cam-btn");
 const video = document.getElementById("cam");
 
-let token = localStorage.getItem("ultran_token") || "";
+let token = "";
 
 function addMessage(type, text) {
   const div = document.createElement("div");
@@ -243,7 +243,6 @@ async function ownerLogin() {
     const data = await res.json();
     if (data.token) {
       token = data.token;
-      localStorage.setItem("ultran_token", token);
       setStatus("st-memory", "ONLINE", true);
       addMessage("ai-message", "ULTRAN: OWNER VERIFIED. WELCOME BOSS.");
     } else {
@@ -253,13 +252,12 @@ async function ownerLogin() {
     addMessage("ai-message", "ULTRAN: BACKEND NOT REACHABLE.");
   }
 }
-if (BACKEND_SET && !token) ownerLogin();
-if (token) setStatus("st-memory", "ONLINE", true);
+if (BACKEND_SET) ownerLogin();
 
 // ===== BRAIN =====
 function localAnswer(msg) {
   const lower = msg.toLowerCase();
-  if (lower.includes("hello")) return "HELLO BOSS. ULTRAN SYSTEM IS ONLINE.";
+  if (/\b(hello|hi|hey)\b/.test(lower)) return "HELLO BOSS. ULTRAN SYSTEM IS ONLINE.";
   if (lower.includes("status")) return "CORE ONLINE. NETWORK ONLINE. SECURITY ACTIVE.";
   if (lower.includes("time")) return "CURRENT TIME: " + new Date().toLocaleTimeString();
   return "COMMAND RECEIVED. AI BACKEND NOT CONNECTED.";
