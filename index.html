@@ -286,8 +286,33 @@ async function sendMessage() {
   addMessage("user-message", "YOU: " + msg);
   input.value = "";
   const answer = await getAnswer(msg);
-  addMessage("ai-message", "ULTRAN: " + answer);
-  speak(answer);
+  addMessage("ai-message", "ULTRAN: " + answer.replace(/FILE:\s*\S+/, ""));
+  showMedia(answer);
+  speak(answer.replace(/FILE:\s*\S+/, ""));
+}
+
+// ===== SHOW GENERATED IMAGE / AUDIO / VIDEO =====
+function showMedia(text) {
+  const m = text.match(/FILE:\s*(\S+)/);
+  if (!m) return;
+  const url = BACKEND + "/api/file/" + m[1] + "?token=" + encodeURIComponent(token);
+  const ext = m[1].split(".").pop().toLowerCase();
+  let el;
+  if (ext === "png" || ext === "jpg") {
+    el = document.createElement("img");
+  } else if (ext === "mp4") {
+    el = document.createElement("video");
+    el.controls = true;
+    el.playsInline = true;
+  } else {
+    el = document.createElement("audio");
+    el.controls = true;
+  }
+  el.src = url;
+  el.style.maxWidth = "100%";
+  el.style.marginBottom = "12px";
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
 }
 
 input.addEventListener("keydown", function (e) {
