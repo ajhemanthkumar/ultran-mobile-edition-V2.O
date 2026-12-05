@@ -197,7 +197,7 @@ class Brain:
         return None if is_owner else "Access denied. Only my owner can do that. Please log in."
 
     def act(self, t, is_owner):
-        low = t.lower()
+        low = t.lower().replace("\u2019", "'")
         name = self.mem.get("owner_name") or "boss"
 
         try:
@@ -216,9 +216,14 @@ class Brain:
         if "status" in low:
             n = self.mem.db.execute("SELECT COUNT(*) FROM history").fetchone()[0]
             return f"Core online. Memory holds {n} messages. Language: {LANG_NAMES.get(self.lang, self.lang)}."
-        if re.search(r"\btime\b", low):
+        if re.search(r"\b(weather|temperature|raining|forecast)\b", low):
+            return "I can't check live weather offline. I can tell you the time, date, or do maths."
+        bare = low.strip(" ?.!")
+        if bare == "time" or re.search(
+                r"\b(what('s| is)( the)? time|what time|current time|time now|tell me the time)\b", low):
             return datetime.now().strftime("It is %I:%M %p.")
-        if re.search(r"\b(date|today)\b", low):
+        if bare in ("date", "today") or re.search(
+                r"\b(today'?s date|what('s| is)( the)? date|current date|what day|which day)\b", low):
             return datetime.now().strftime("Today is %A, %d %B %Y.")
 
         m = re.match(r"(?:calculate|calc|what is)?\s*([\d\s.+\-*/%^()]+)$", low)
@@ -363,6 +368,8 @@ def run_server():
     def cors(r):
         r.headers["Access-Control-Allow-Origin"] = "https://ajhemanthkumar.github.io"
         r.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Token"
+        r.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        r.headers["Access-Control-Allow-Private-Network"] = "true"
         return r
 
     @app.route("/api/setup", methods=["POST"])
